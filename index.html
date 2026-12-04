@@ -1,55 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#06132f">
-  <meta name="description" content="BPE — Business Process Excellence | Encerramento 2026">
-  <title>BPE 2026 | ROMSmart</title>
-  <link rel="preconnect" href="https://script.google.com">
-  <link rel="preconnect" href="https://script.googleusercontent.com">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071735">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ROMSmart | BPE — Tirar Foto</title>
   <style>
-    :root { color-scheme: dark; --navy:#06132f; --red:#f20d22; }
     * { box-sizing: border-box; }
-    html, body { width:100%; height:100%; margin:0; overflow:hidden; background:var(--navy); }
-    body { min-height:100vh; min-height:100dvh; }
-    #app { position:fixed; inset:0; width:100%; height:100%; height:100dvh; border:0; display:block; background:var(--navy); }
-    #loading, #error { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; color:#fff; font:600 14px/1.5 Inter,system-ui,Arial,sans-serif; background:radial-gradient(ellipse at 50% 0%,#17396d,#06132f 65%,#020611); }
-    #error { display:none; }
-    .brand { font-weight:900; letter-spacing:.18em; font-size:clamp(22px,5vw,34px); }
-    .brand span { color:var(--red); }
-    .sub { color:#b9c7df; letter-spacing:.12em; font-size:11px; }
-    .spinner { width:38px; height:38px; border:4px solid #29436d; border-top-color:var(--red); border-radius:50%; animation:spin .8s linear infinite; }
-    @keyframes spin { to { transform:rotate(360deg); } }
-    .retry { border:0; border-radius:10px; padding:12px 20px; color:#fff; font-weight:800; background:linear-gradient(110deg,#a90016,#f20d22); cursor:pointer; }
-    noscript { color:white; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #071735; }
+    body { min-height: 100dvh; }
+    .app { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: #071735; }
+    .fallback { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; color: #fff; font: 16px/1.5 Arial, sans-serif; text-align: center; }
+    .fallback a { color: #fff; }
   </style>
 </head>
 <body>
-  <div id="loading" aria-live="polite">
-    <div class="brand">ROM<span>SMART</span></div>
-    <div class="sub">BPE · BUSINESS PROCESS EXCELLENCE · 2026</div>
-    <div class="spinner" aria-hidden="true"></div>
-    <div>Carregando experiência BPE...</div>
-  </div>
-
-  <div id="error" role="alert">
-    <div class="brand">ROM<span>SMART</span></div>
-    <strong>Não foi possível carregar o aplicativo BPE.</strong>
-    <p>Verifique sua conexão ou tente abrir o aplicativo diretamente.</p>
-    <button class="retry" onclick="location.reload()">TENTAR NOVAMENTE</button>
-    <a href="https://script.google.com/macros/s/AKfycbxZ0x2_XbDdKAmjn7SuiVQBHuDcqarLGsQrKqrRfVMUfNQS8T8E_e8n13G39TKjdyAMCw/exec" target="_blank" rel="noopener" style="color:#ff7581">Abrir aplicativo diretamente</a>
-  </div>
-
-  <iframe
-    id="app"
-    title="Aplicativo BPE — Business Process Excellence 2026"
-    src="https://script.google.com/macros/s/AKfycbxZ0x2_XbDdKAmjn7SuiVQBHuDcqarLGsQrKqrRfVMUfNQS8T8E_e8n13G39TKjdyAMCw/exec"
-    allow="camera; clipboard-read; clipboard-write"
-    referrerpolicy="strict-origin-when-cross-origin"
-    onload="document.getElementById('loading').style.display='none'"
-    onerror="document.getElementById('loading').style.display='none';document.getElementById('error').style.display='flex'">
-  </iframe>
-  <noscript>Ative o JavaScript para utilizar o aplicativo BPE 2026.</noscript>
+  <main class="app">
+    <iframe
+      src="https://script.google.com/macros/s/AKfycbxZ0x2_XbDdKAmjn7SuiVQBHuDcqarLGsQrKqrRfVMUfNQS8T8E_e8n13G39TKjdyAMCw/exec"
+      title="BPE — Aplicativo de fotos"
+      allow="camera; microphone; fullscreen"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </main>
 </body>
 </html>

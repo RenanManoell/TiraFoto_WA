@@ -1,30 +1,205 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#071735">
-  <meta name="robots" content="noindex, nofollow">
-  <title>ROMSmart | BPE — Tirar Foto</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0e">
+  <meta name="description" content="ROMSmart — Tecnologia inteligente, sistemas, automações e soluções digitais.">
+  <title>ROMSmart | Tecnologia inteligente</title>
   <style>
+    :root {
+      --bg: #09090c;
+      --panel: #121216;
+      --panel2: #18181e;
+      --text: #f7f7f8;
+      --muted: #a5a5af;
+      --red: #ed2635;
+      --red2: #ff4b55;
+      --line: rgba(255,255,255,.10);
+      --max: 1160px;
+    }
     * { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #071735; }
-    body { min-height: 100dvh; }
-    .app { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden; }
-    iframe { display: block; width: 100%; height: 100%; border: 0; background: #071735; }
-    .fallback { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; color: #fff; font: 16px/1.5 Arial, sans-serif; text-align: center; }
-    .fallback a { color: #fff; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 80% 0%, rgba(237,38,53,.18), transparent 34%),
+        radial-gradient(ellipse at 0% 55%, rgba(237,38,53,.08), transparent 28%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(9,9,12,.78); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; flex:0 0 auto; }
+    .brand-logo { display:block; width:190px; max-height:66px; height:auto; object-fit:contain; }
+    .hero-logo { display:block; width:min(100%, 520px); height:auto; margin:48px auto 26px; object-fit:contain; }
+    nav { display:flex; gap:27px; color:#d0d0d5; font-size:.93rem; }
+    nav a:hover { color:white; }
+    .nav-cta, .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 18px; border-radius:12px; font-weight:750; transition:.2s; }
+    .nav-cta, .btn-primary { background:var(--red); color:white; box-shadow:0 8px 25px rgba(237,38,53,.22); }
+    .nav-cta:hover, .btn-primary:hover { background:var(--red2); transform:translateY(-2px); }
+    .hero { padding:100px 0 88px; display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:58px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:#ff8b92; background:rgba(237,38,53,.10); border:1px solid rgba(237,38,53,.25); border-radius:999px; padding:7px 13px; font-size:.82rem; font-weight:750; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--red2); box-shadow:0 0 12px var(--red); }
+    h1 { margin:22px 0 18px; font-size:clamp(2.8rem,6vw,5.2rem); line-height:1.02; letter-spacing:-.065em; }
+    h1 .accent { color:var(--red2); }
+    .lead { max-width:620px; color:#b8b8c1; font-size:1.12rem; line-height:1.8; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
+    .btn { border:1px solid var(--line); }
+    .btn-outline { background:rgba(255,255,255,.04); }
+    .btn-outline:hover { background:rgba(255,255,255,.09); transform:translateY(-2px); }
+    .hero-card { min-height:390px; border:1px solid rgba(255,255,255,.12); border-radius:28px; padding:30px; position:relative; overflow:hidden; background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); box-shadow:0 25px 80px rgba(0,0,0,.35); }
+    .hero-card:before { content:""; position:absolute; width:270px;height:270px;right:-80px;top:-85px;border-radius:50%;background:rgba(237,38,53,.24);filter:blur(35px); }
+    .card-top { display:flex; justify-content:space-between; color:#b8b8c1; font-size:.82rem; position:relative; }
+    .big-symbol { position:relative; margin:50px auto 20px; width:190px;height:190px;border-radius:48px;display:grid;place-items:center;background:linear-gradient(145deg,#f13a48,#8e101b);font-size:4rem;font-weight:950;letter-spacing:-.1em;box-shadow:0 20px 55px rgba(237,38,53,.28);transform:rotate(-7deg); }
+    .big-symbol span { transform:rotate(7deg); }
+    .card-caption { position:relative; text-align:center; font-size:1.2rem; font-weight:800; }
+    .card-caption small { display:block;color:var(--muted);font-size:.85rem;font-weight:500;margin-top:5px; }
+    section { padding:76px 0; }
+    .section-head { max-width:700px; margin-bottom:34px; }
+    .kicker { color:var(--red2); text-transform:uppercase; letter-spacing:.16em; font-size:.76rem; font-weight:850; }
+    h2 { font-size:clamp(2rem,4vw,3.1rem); letter-spacing:-.045em; line-height:1.1; margin:10px 0 13px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .services { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .service { padding:25px; border-radius:20px; border:1px solid var(--line); background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); min-height:205px; }
+    .service-icon { width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:rgba(237,38,53,.13);color:#ff737c;font-size:1.35rem;margin-bottom:19px; }
+    .service h3 { margin:0 0 8px;font-size:1.08rem; }
+    .service p { margin:0;color:var(--muted);font-size:.93rem; }
+    .about { display:grid; grid-template-columns:.8fr 1.2fr; gap:45px; align-items:center; }
+    .about-panel { padding:30px; border-radius:22px; background:linear-gradient(145deg,rgba(237,38,53,.18),rgba(255,255,255,.035)); border:1px solid rgba(237,38,53,.2); }
+    .initials { font-size:4rem;font-weight:950;letter-spacing:-.09em;color:white;line-height:1; }
+    .about-panel p { color:#c3c3cb;margin-bottom:0; }
+    .about-copy p { color:var(--muted); }
+    .contact-grid { display:grid;grid-template-columns:1fr 1fr;gap:18px; }
+    .contact-card { padding:23px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035); }
+    .contact-card strong { display:block;margin-bottom:6px; }
+    .contact-card span,.contact-card a { color:var(--muted);overflow-wrap:anywhere; }
+    .contact-card a:hover { color:white; }
+    .contact-cta { margin-top:26px;padding:30px;border-radius:22px;background:linear-gradient(110deg,#a91421,var(--red));display:flex;align-items:center;justify-content:space-between;gap:20px; }
+    .contact-cta h3 { margin:0;font-size:1.55rem; }
+    .contact-cta p { margin:4px 0 0;color:rgba(255,255,255,.8); }
+    .contact-cta .btn { background:white;color:#a91421;border:0;white-space:nowrap; }
+    footer { border-top:1px solid var(--line);padding:25px 0;color:#85858f;font-size:.85rem; }
+    .footer-inner { display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap; }
+    @media(max-width:850px) {
+      nav { display:none; }
+      .hero { grid-template-columns:1fr; padding:72px 0 55px; gap:38px; }
+      .hero-card { min-height:340px; }
+      .brand-logo { width:150px; }
+      .hero-logo { margin:38px auto 22px; }
+      .services { grid-template-columns:1fr 1fr; }
+      .about { grid-template-columns:1fr; }
+    }
+    @media(max-width:560px) {
+      .wrap { width:min(100% - 30px,var(--max)); }
+      .nav { min-height:66px; }
+      .nav-cta { padding:10px 12px;font-size:.82rem; }
+      .hero { padding-top:57px; }
+      .lead { font-size:1rem; }
+      section { padding:55px 0; }
+      .services,.contact-grid { grid-template-columns:1fr; }
+      .service { min-height:0; }
+      .contact-cta { align-items:flex-start;flex-direction:column; }
+      .contact-cta .btn { width:100%; }
+    }
   </style>
 </head>
 <body>
-  <main class="app">
-    <iframe
-      src="https://script.google.com/macros/s/AKfycbxZ0x2_XbDdKAmjn7SuiVQBHuDcqarLGsQrKqrRfVMUfNQS8T8E_e8n13G39TKjdyAMCw/exec"
-      title="BPE — Aplicativo de fotos"
-      allow="camera; microphone; fullscreen"
-      allowfullscreen
-      referrerpolicy="strict-origin-when-cross-origin">
-    </iframe>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="ROMSmart início">
+        <img class="brand-logo" src="logo-romsmart.png" alt="ROMSmart — Technology & Digital Solutions">
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#solucoes">Soluções</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="nav-cta" href="https://wa.me/5515996404616" target="_blank" rel="noopener">Fale comigo ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="inicio">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> TECNOLOGIA • AUTOMAÇÃO • INOVAÇÃO</div>
+        <h1>Ideias inteligentes.<br><span class="accent">Soluções que</span><br>movem negócios.</h1>
+        <p class="lead">A ROMSmart transforma desafios operacionais em soluções digitais: sistemas personalizados, automações, dashboards e integrações que simplificam processos e ajudam empresas a evoluir.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/5515996404616?text=Ol%C3%A1%2C%20Renan!%20Quero%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20ROMSmart." target="_blank" rel="noopener">✆ Conversar pelo WhatsApp</a>
+          <a class="btn btn-outline" href="#solucoes">Conheça as soluções ↓</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Identidade ROMSmart">
+        <div class="card-top"><span>ROMSMART / DIGITAL</span><span>01 — 04</span></div>
+        <img class="hero-logo" src="logo-romsmart.png" alt="Logo oficial ROMSmart">
+        <div class="card-caption">Tecnologia inteligente<small>Conectando processos, pessoas e resultados.</small></div>
+      </div>
+    </div>
+
+    <section id="solucoes">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">O que fazemos</div>
+          <h2>Tecnologia pensada para resolver.</h2>
+          <p>Desenvolvimento sob medida para tornar rotinas mais simples, informações mais claras e operações mais eficientes.</p>
+        </div>
+        <div class="services">
+          <article class="service"><div class="service-icon">⌘</div><h3>Sistemas personalizados</h3><p>Aplicações web para organizar operações, controlar processos e centralizar informações.</p></article>
+          <article class="service"><div class="service-icon">⚡</div><h3>Automações</h3><p>Integração de tarefas e fluxos para reduzir atividades manuais e retrabalho.</p></article>
+          <article class="service"><div class="service-icon">▥</div><h3>Dashboards e indicadores</h3><p>Painéis visuais para acompanhar resultados e apoiar decisões com dados.</p></article>
+          <article class="service"><div class="service-icon">⇄</div><h3>Integrações</h3><p>Conexão entre plataformas, planilhas, serviços e ferramentas do dia a dia.</p></article>
+          <article class="service"><div class="service-icon">⌁</div><h3>Sites e presença digital</h3><p>Páginas modernas, responsivas e alinhadas à identidade de cada negócio.</p></article>
+          <article class="service"><div class="service-icon">◈</div><h3>Melhoria de processos</h3><p>Digitalização de rotinas e soluções para dar mais visibilidade e controle à operação.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="wrap about">
+        <div class="about-panel">
+          <div class="initials">ROM<span style="color:#ff737c">.</span></div>
+          <p>Uma abordagem próxima, prática e orientada a resultados.</p>
+        </div>
+        <div class="about-copy">
+          <div class="kicker">Quem está por trás</div>
+          <h2>Tecnologia com visão de processo.</h2>
+          <p>Olá! Sou <strong>Renan de Oliveira Manoel</strong>, criador da ROMSmart. Acredito que a tecnologia deve facilitar o trabalho das pessoas e transformar necessidades reais em ferramentas úteis.</p>
+          <p>Meu foco é desenvolver soluções digitais que aproximam tecnologia e operação, com atenção à usabilidade, eficiência e resultado.</p>
+          <a class="btn btn-outline" href="https://www.instagram.com/renan_manoel_" target="_blank" rel="noopener">◎ Acompanhe no Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Vamos conversar</div>
+          <h2>Seu próximo projeto começa aqui.</h2>
+          <p>Conte um pouco sobre seu desafio. Vamos pensar juntos em uma solução inteligente.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card"><strong>WhatsApp</strong><a href="https://wa.me/5515996404616" target="_blank" rel="noopener">+55 (15) 99640-4616</a></div>
+          <div class="contact-card"><strong>Instagram</strong><a href="https://www.instagram.com/renan_manoel_" target="_blank" rel="noopener">@renan_manoel_</a></div>
+          <div class="contact-card"><strong>Responsável</strong><span>Renan de Oliveira Manoel</span></div>
+          <div class="contact-card"><strong>Endereço</strong><a href="https://www.google.com/maps/search/?api=1&query=Rua+Oswaldo+de+Oliveira+Rocha+Filho+527+Sorocaba+SP" target="_blank" rel="noopener">Rua Oswaldo de Oliveira Rocha Filho, 527 — Sorocaba/SP · Ver no mapa ↗</a></div>
+        </div>
+        <div class="contact-cta">
+          <div><h3>Tem uma ideia? Vamos tirar do papel.</h3><p>Fale diretamente com a ROMSmart pelo WhatsApp.</p></div>
+          <a class="btn" href="https://wa.me/5515996404616?text=Ol%C3%A1%2C%20Renan!%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Iniciar conversa ↗</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> ROMSmart. Todos os direitos reservados.</span>
+      <span>Tecnologia inteligente. Resultados reais.</span>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
